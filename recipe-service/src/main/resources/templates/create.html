@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Recipe - Recipe Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+    <p class="back-link"><a href="/index.html">&larr; Back to all recipes</a></p>
+
+    <h1>Create New Recipe</h1>
+
+    <form method="post" action="/recipes/create.html">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" required maxlength="100">
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" maxlength="500"></textarea>
+
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty" name="difficulty" required>
+            {#for d in difficulties}
+            <option value="{d.name}">{d.displayName}</option>
+            {/for}
+        </select>
+
+        <label for="preparationTime">Preparation Time (minutes)</label>
+        <input type="number" id="preparationTime" name="preparationTime" required min="1">
+
+        <label for="servings">Servings</label>
+        <input type="number" id="servings" name="servings" required min="1" max="100">
+
+        <h2>Ingredients</h2>
+        <div id="ingredients">
+            <div class="ingredient-row">
+                <input type="text" name="ingredientName" placeholder="Name" required>
+                <input type="number" name="ingredientAmount" placeholder="Amount" step="0.1" min="0.1" required>
+                <select name="ingredientUnit" required>
+                    {#for u in units}
+                    <option value="{u.name}">{u.abbreviation}</option>
+                    {/for}
+                </select>
+                <button type="button" class="btn btn-remove" onclick="removeIngredient(this)">Remove</button>
+            </div>
+        </div>
+        <button type="button" id="addIngredient" class="btn btn-secondary">Add Ingredient</button>
+
+        <div class="form-submit">
+            <button type="submit" class="btn btn-primary">Create Recipe</button>
+        </div>
+    </form>
+    </div>
+
+    <script>
+        document.getElementById('addIngredient').addEventListener('click', function() {
+            var container = document.getElementById('ingredients');
+            var row = container.querySelector('.ingredient-row').cloneNode(true);
+            row.querySelectorAll('input').forEach(function(input) { input.value = ''; });
+            container.appendChild(row);
+        });
+
+        function removeIngredient(btn) {
+            var container = document.getElementById('ingredients');
+            if (container.querySelectorAll('.ingredient-row').length > 1) {
+                btn.parentElement.remove();
+            }
+        }
+    </script>
+</body>
+</html>

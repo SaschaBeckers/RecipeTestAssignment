@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{recipe.title} - Recipe Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+    <p class="back-link"><a href="/index.html">&larr; Back to all recipes</a></p>
+
+    <h1>{recipe.title}</h1>
+
+    {#if recipe.description}
+    <p class="description">{recipe.description}</p>
+    {/if}
+
+    <div class="meta">
+        <div class="meta-item">
+            <span class="meta-label">Difficulty</span>
+            <span class="meta-value">{recipe.difficulty.displayName}</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Preparation Time</span>
+            <span class="meta-value">{recipe.preparationTime} min</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Servings</span>
+            <span class="meta-value">{recipe.servings}</span>
+        </div>
+    </div>
+
+    <h2>Ingredients</h2>
+    <ul class="ingredient-list">
+        {#for ingredient in recipe.ingredients}
+        <li>
+            <span>{ingredient.name}</span>
+            <span class="ingredient-amount">{ingredient.amount} {ingredient.unit.abbreviation}</span>
+        </li>
+        {/for}
+    </ul>
+
+    {#if totalPrice}
+    <div class="price-section">
+        <strong>Total Price:</strong> &euro; {totalPrice}<br>
+        <strong>Price per Serving:</strong> &euro; {pricePerServing}
+    </div>
+    {#else}
+    <p><em>Price information not available (price calculator service may be offline).</em></p>
+    {/if}
+
+    <div class="actions">
+        <a href="/recipes/{recipe.id}/edit.html" class="btn btn-edit">Edit</a>
+        <form method="post" action="/recipes/{recipe.id}/delete" style="display:inline;">
+            <button type="submit" class="btn btn-delete" onclick="return confirm('Are you sure you want to delete this recipe?');">Delete</button>
+        </form>
+    </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+    <h1>All Recipes</h1>
+
+    <div class="actions-top">
+        <a href="/recipes/create.html" class="btn btn-primary">Create New Recipe</a>
+    </div>
+
+    {#if recipes.isEmpty()}
+    <p>No recipes found.</p>
+    {#else}
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Difficulty</th>
+                <th>Prep Time</th>
+                <th>Servings</th>
+            </tr>
+        </thead>
+        <tbody>
+            {#for recipe in recipes}
+            <tr>
+                <td><a href="/recipes/{recipe.id}.html">{recipe.title}</a></td>
+                <td>{recipe.difficulty.displayName}</td>
+                <td>{recipe.preparationTime} min</td>
+                <td>{recipe.servings}</td>
+            </tr>
+            {/for}
+        </tbody>
+    </table>
+    {/if}
+    </div>
+</body>
+</html>

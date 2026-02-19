@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit {recipe.title} - Recipe Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+    <p class="back-link"><a href="/recipes/{recipe.id}.html">&larr; Back to recipe</a></p>
+
+    <h1>Edit Recipe</h1>
+
+    <form method="post" action="/recipes/{recipe.id}/edit.html">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" value="{recipe.title}" required maxlength="100">
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" maxlength="500">{recipe.description}</textarea>
+
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty" name="difficulty" required>
+            {#for d in difficulties}
+            <option value="{d.name}" {#if d == recipe.difficulty}selected{/if}>{d.displayName}</option>
+            {/for}
+        </select>
+
+        <label for="preparationTime">Preparation Time (minutes)</label>
+        <input type="number" id="preparationTime" name="preparationTime" value="{recipe.preparationTime}" required min="1">
+
+        <label for="servings">Servings</label>
+        <input type="number" id="servings" name="servings" value="{recipe.servings}" required min="1" max="100">
+
+        <h2>Ingredients</h2>
+        <div id="ingredients">
+            {#for ingredient in recipe.ingredients}
+            <div class="ingredient-row">
+                <input type="text" name="ingredientName" placeholder="Name" value="{ingredient.name}" required>
+                <input type="number" name="ingredientAmount" placeholder="Amount" step="0.1" min="0.1" value="{ingredient.amount}" required>
+                <select name="ingredientUnit" required>
+                    {#for u in units}
+                    <option value="{u.name}" {#if u == ingredient.unit}selected{/if}>{u.abbreviation}</option>
+                    {/for}
+                </select>
+                <button type="button" class="btn btn-remove" onclick="removeIngredient(this)">Remove</button>
+            </div>
+            {/for}
+        </div>
+        <button type="button" id="addIngredient" class="btn btn-secondary">Add Ingredient</button>
+
+        <div class="form-submit">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+    </form>
+    </div>
+
+    <script>
+        document.getElementById('addIngredient').addEventListener('click', function() {
+            var container = document.getElementById('ingredients');
+            var row = container.querySelector('.ingredient-row').cloneNode(true);
+            row.querySelectorAll('input').forEach(function(input) { input.value = ''; });
+            row.querySelectorAll('select').forEach(function(select) { select.selectedIndex = 0; });
+            container.appendChild(row);
+        });
+
+        function removeIngredient(btn) {
+            var container = document.getElementById('ingredients');
+            if (container.querySelectorAll('.ingredient-row').length > 1) {
+                btn.parentElement.remove();
+            }
+        }
+    </script>
+</body>
+</html>

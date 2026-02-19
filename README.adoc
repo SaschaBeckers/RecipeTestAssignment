@@ -18,9 +18,6 @@ It consists of two microservices:
 
 [source,bash]
 ----
-# Build both services
-./local-build.sh
-
 # Start all containers
 docker compose up -d
 ----
@@ -100,17 +97,16 @@ curl -X POST http://localhost:8082/api/prices/calculations \
 
 == Architecture
 
-[source]
-----
-┌──────────────┐     REST      ┌──────────────────┐
-│              │ ──────────── → │                  │
-│ recipe-      │                │ price-calculator  │
-│ service      │ ← ──────────  │ (port 8082)       │
-│ (port 8080)  │               └──────────────────┘
-│              │
-│              │───── JDBC ──── PostgreSQL (port 5432)
-└──────────────┘
-----
+....
++----------------+      REST       +------------------+
+|                | --------------> |                  |
+|  recipe-       |                 |  price-calculator |
+|  service       | <-------------- |  (port 8082)      |
+|  (port 8080)   |                 +------------------+
+|                |
+|                | ---- JDBC ----> PostgreSQL (port 5432)
++----------------+
+....
 
 == Stopping the Application
 

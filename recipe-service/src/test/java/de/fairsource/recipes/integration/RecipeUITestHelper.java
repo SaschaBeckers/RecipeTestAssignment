@@ -169,7 +169,7 @@ public class RecipeUITestHelper {
     }
 
     // Form filling
-    private void fillRecipeForm(String title, String description, String difficulty, String prepTime, String servings) {
+    public void fillRecipeForm(String title, String description, String difficulty, String prepTime, String servings) {
         WebElement titleInput = getTitleInput();
         titleInput.clear();
         titleInput.sendKeys(title);
@@ -184,10 +184,6 @@ public class RecipeUITestHelper {
         WebElement servingsInput = getServingsInput();
         servingsInput.clear();
         servingsInput.sendKeys(servings);
-    }
-
-    public void fillRecipeFormPublic(String title, String description, String difficulty, String prepTime, String servings) {
-        fillRecipeForm(title, description, difficulty, prepTime, servings);
     }
 
     // Getters
@@ -251,10 +247,6 @@ public class RecipeUITestHelper {
     }
 
     // Element retrieval
-    public WebElement getRecipeTitle_Public() {
-        return getRecipeTitle();
-    }
-
     public String getIngredientsText() {
         return getIngredientsList().getText();
     }

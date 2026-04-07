@@ -51,14 +51,14 @@ public class RecipeApiStepDefinitions {
     public void recipeServiceIsRunning() {
         // Health check
         Response healthResponse = get(BASE_URL + "/q/health");
-        assertThat(healthResponse.getStatusCode()).isIn(200, 503);
+        assertThat(healthResponse.getStatusCode()).isEqualTo(200);
     }
 
     @Given("the price calculator service is running")
     public void priceCalculatorIsRunning() {
         // Health check for price calculator
         Response healthResponse = get("http://localhost:8082/q/health");
-        assertThat(healthResponse.getStatusCode()).isIn(200, 503);
+        assertThat(healthResponse.getStatusCode()).isEqualTo(200);
     }
 
     @Given("the database is clean")

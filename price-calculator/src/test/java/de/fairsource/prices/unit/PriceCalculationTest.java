@@ -17,8 +17,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Unit tests for PricesResource - tests the price calculation logic
- * with a test implementation of PriceRepository.
+ * Unit tests for PricesResource - tests the price calculation logic.
  */
 @DisplayName("Price Calculator Unit Tests - Testing PricesResource")
 public class PriceCalculationTest {

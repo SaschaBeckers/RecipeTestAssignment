@@ -12,7 +12,7 @@ All tests follow **BDD (Behavior-Driven Development)** principles with Given-Whe
 
 ## Prerequisites
 
-- **Java 21+**
+- **Java 25+**
 - **Maven 3.9+**
 - **Docker & Docker Compose**
 - **Chrome/Chromium browser** (for UI tests)

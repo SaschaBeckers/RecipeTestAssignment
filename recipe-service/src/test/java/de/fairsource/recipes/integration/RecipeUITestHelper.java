@@ -142,19 +142,15 @@ public class RecipeUITestHelper {
 
     // Ingredient addition
     public void addIngredient(String name, String amount, String unit) {
-        try {
-            var ingredientNameInput = getIngredientNameInput();
-            ingredientNameInput.sendKeys(name);
+        var ingredientNameInput = getIngredientNameInput();
+        ingredientNameInput.sendKeys(name);
 
-            var ingredientAmountInput = getIngredientAmountInput();
-            ingredientAmountInput.clear();
-            ingredientAmountInput.sendKeys(amount);
+        var ingredientAmountInput = getIngredientAmountInput();
+        ingredientAmountInput.clear();
+        ingredientAmountInput.sendKeys(amount);
 
-            var unitSelect = getIngredientUnitSelect();
-            unitSelect.selectByValue(unit);
-        } catch (Exception e) {
-            // Ingredient form might have different structure
-        }
+        var unitSelect = getIngredientUnitSelect();
+        unitSelect.selectByValue(unit);
     }
 
     public void navigateBackToList() {

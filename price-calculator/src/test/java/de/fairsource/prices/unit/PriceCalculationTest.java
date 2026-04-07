@@ -1,15 +1,16 @@
 package de.fairsource.prices.unit;
 
+import de.fairsource.prices.boundary.PriceRepository;
 import de.fairsource.prices.boundary.PricesResource;
 import de.fairsource.prices.entity.CalculationRequest;
 import de.fairsource.prices.entity.CalculationResponse;
 import de.fairsource.prices.entity.IngredientPrice;
 import de.fairsource.prices.entity.IngredientRequest;
-import io.quarkus.test.junit.QuarkusTest;
-import jakarta.inject.Inject;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,12 +20,18 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Unit tests for PricesResource - tests the price calculation logic
  * with a test implementation of PriceRepository.
  */
-@QuarkusTest
 @DisplayName("Price Calculator Unit Tests - Testing PricesResource")
 public class PriceCalculationTest {
 
-    @Inject
-    PricesResource pricesResource;
+    private PricesResource pricesResource;
+
+    @BeforeEach
+    void setUp() throws Exception {
+        pricesResource = new PricesResource();
+        Field field = PricesResource.class.getDeclaredField("priceRepository");
+        field.setAccessible(true);
+        field.set(pricesResource, new PriceRepository());
+    }
 
     private IngredientRequest createIngredient(String name, double amount, String unit) {
         IngredientRequest ingredient = new IngredientRequest();

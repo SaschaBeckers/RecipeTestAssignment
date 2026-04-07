@@ -19,8 +19,11 @@ Feature: Price Calculation Integration
     Then the calculated price should be correct
     And the total price should include all ingredients
 
+  @service-isolation
   Scenario: Handle price calculator unavailable gracefully
-    Given there is a recipe with id 1
+    Given there is a recipe with id 1 and the following ingredients:
+      | name | amount | unit  |
+      | Eggs | 2      | PIECE |
     And the price calculator service is not available
     When I calculate the price for recipe with id 1
     Then the request should fail with an appropriate error status

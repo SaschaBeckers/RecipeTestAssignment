@@ -89,13 +89,6 @@ public class PriceIntegrationStepDefinitions {
         }
     }
 
-    @Given("the price calculator has the following unit prices:")
-    public void priceCalculatorHasUnitPrices(DataTable dataTable) {
-        // Note: Price calculator uses hardcoded unit prices in production
-        // This step documents what prices are expected to be used
-        System.out.println("Price calculator will use unit prices from its configuration");
-    }
-
     @Given("the price calculator service is not available")
     public void priceCalculatorServiceIsNotAvailable() {
         priceCalculatorSimulatedAsUnavailable = true;

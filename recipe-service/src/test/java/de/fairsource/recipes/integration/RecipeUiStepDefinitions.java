@@ -75,7 +75,7 @@ public class RecipeUiStepDefinitions {
         }
 
         uiHelper.clickPrimaryButton();
-        uiHelper.fillRecipeFormPublic(
+        uiHelper.fillRecipeForm(
                 currentRecipeTitle,
                 details.getOrDefault("description", ""),
                 details.getOrDefault("difficulty", "EASY"),
@@ -138,7 +138,7 @@ public class RecipeUiStepDefinitions {
     // Then steps - Recipe Details
     @Then("recipe title is displayed")
     public void recipeTitleIsDisplayed() {
-        assertThat(uiHelper.getRecipeTitle_Public().isDisplayed()).isTrue();
+        assertThat(uiHelper.getRecipeTitle().isDisplayed()).isTrue();
     }
 
     @And("recipe ingredients are shown")

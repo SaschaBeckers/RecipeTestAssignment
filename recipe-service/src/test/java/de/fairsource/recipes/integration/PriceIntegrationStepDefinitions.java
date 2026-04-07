@@ -160,14 +160,13 @@ public class PriceIntegrationStepDefinitions {
     @Then("the calculated price should be correct")
     public void calculatedPriceShouldBeCorrect() {
         assertThat(getStatusCode(lastResponse)).isEqualTo(200);
-        String body = getResponseBody(lastResponse);
-        assertThat(body).contains("totalPrice");
+        // Eggs: 4×0.30=1.20, Butter: 10×0.012=0.12, Salt: 2×0.001≈0.00 → total 1.32
+        assertThat(((Response) lastResponse).jsonPath().getDouble("totalPrice")).isEqualTo(1.32);
     }
 
     @Then("the total price should include all ingredients")
     public void totalPriceShouldIncludeAllIngredients() {
-        String body = getResponseBody(lastResponse);
-        assertThat(body).contains("ingredientPrices");
+        assertThat(((Response) lastResponse).jsonPath().getList("ingredientPrices")).hasSize(3);
     }
 
     @Then("the request should fail with an appropriate error status")

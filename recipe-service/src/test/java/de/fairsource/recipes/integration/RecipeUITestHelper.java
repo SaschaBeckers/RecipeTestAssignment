@@ -226,7 +226,7 @@ public class RecipeUITestHelper {
         return new Select(elements.get(elements.size() - 1));
     }
 
-    private WebElement getRecipeTitle() {
+    public WebElement getRecipeTitle() {
         return wait.until(ExpectedConditions.presenceOfElementLocated(RECIPE_TITLE));
     }
 

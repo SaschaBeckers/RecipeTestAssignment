@@ -24,6 +24,9 @@ All tests follow **BDD (Behavior-Driven Development)** principles with Given-Whe
 ### Quick Start
 
 ```bash
+# Build both services
+./local-build.sh
+
 # Start all services
 docker compose up -d
 
